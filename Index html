@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Marché GN</title>
+    <meta charset="UTF-8">
+    <style>
+        /* STYLE DE BASE */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            max-width: 500px;
+            margin: 0 auto;
+            padding-bottom: 80px;
+        }
+        
+        /* EN-TÊTE */
+        .header {
+            background: #008751;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        /* MENU */
+        .menu {
+            display: flex;
+            background: white;
+            border-bottom: 2px solid #008751;
+        }
+        
+        .btn-menu {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            background: none;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .btn-menu.active {
+            color: #008751;
+            border-bottom: 3px solid #008751;
+            font-weight: bold;
+        }
+        
+        /* CONTENU */
+        .page {
+            display: none;
+            padding: 20px;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* ANNONCE */
+        .annonce {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .annonce h3 {
+            color: #008751;
+            margin-bottom: 10px;
+        }
+        
+        .prix {
+            color: #e74c3c;
+            font-size: 20px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        /* BOUTONS */
+        .btn {
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+        
+        .btn-appeler {
+            background: #008751;
+            color: white;
+        }
+        
+        .btn-publier {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        /* FORMULAIRE */
+        .input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        
+        /* INFO */
+        .info {
+            background: #fff8e1;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #ffb300;
+        }
+    </style>
+</head>
+<body>
+    <!-- EN-TÊTE -->
+    <div class="header">
+        <div class="logo">MARCHÉ GN</div>
+        <div>Marché guinéen</div>
+    </div>
+    
+    <!-- MENU -->
+    <div class="menu">
+        <button class="btn-menu active" onclick="showPage('accueil')">
+            Accueil
+        </button>
+        <button class="btn-menu" onclick="showPage('vendre')">
+            Vendre
+        </button>
+        <button class="btn-menu" onclick="showPage('compte')">
+            Compte
+        </button>
+    </div>
+    
+    <!-- PAGE ACCUEIL -->
+    <div id="accueil" class="page active">
+        <h2>Annonces récentes</h2>
+        
+        <div class="annonce">
+            <h3>Samsung A10</h3>
+            <p>Téléphone presque neuf</p>
+            <div class="prix">1 200 000 GNF</div>
+            <button class="btn btn-appeler" onclick="appeler('621123456')">
+                Appeler le vendeur
+            </button>
+        </div>
+        
+        <div class="annonce">
+            <h3>Avocats frais</h3>
+            <p>Récolte du jour, 10kg</p>
+            <div class="prix">150 000 GNF</div>
+            <button class="btn btn-appeler" onclick="appeler('622654321')">
+                Appeler le vendeur
+            </button>
+        </div>
+        
+        <div class="annonce">
+            <h3>Boubou traditionnel</h3>
+            <p>Tissu wax de qualité</p>
+            <div class="prix">85 000 GNF</div>
+            <button class="btn btn-appeler" onclick="appeler('623789123')">
+                Appeler le vendeur
+            </button>
+        </div>
+    </div>
+    
+    <!-- PAGE VENDRE -->
+    <div id="vendre" class="page">
+        <h2>Vendre un produit</h2>
+        
+        <input type="text" class="input" id="titre" placeholder="Titre de l'annonce">
+        <input type="number" class="input" id="prix" placeholder="Prix en GNF">
+        <input type="tel" class="input" id="telephone" placeholder="Votre téléphone">
+        
+        <div class="info">
+            <p><strong>Publication : 5 000 GNF</strong></p>
+            <p>Annonce visible 30 jours</p>
+        </div>
+        
+        <button class="btn btn-publier" onclick="publier()">
+            PUBLIER (5 000 GNF)
+        </button>
+    </div>
+    
+    <!-- PAGE COMPTE -->
+    <div id="compte" class="page">
+        <h2>Mon compte</h2>
+        
+        <div class="annonce">
+            <p><strong>Mes annonces :</strong> 0</p>
+            <p><strong>Revenus :</strong> 0 GNF</p>
+            <p><strong>Support :</strong> 621-00-00-00</p>
+        </div>
+        
+        <button class="btn" onclick="payer()" style="background:#3498db;color:white;">
+            Paiement Mobile Money
+        </button>
+    </div>
+    
+    <!-- SCRIPT -->
+    <script>
+        // Afficher une page
+        function showPage(pageId) {
+            // Cacher toutes les pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Afficher la page choisie
+            document.getElementById(pageId).classList.add('active');
+            
+            // Mettre à jour le menu
+            document.querySelectorAll('.btn-menu').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.currentTarget.classList.add('active');
+        }
+        
+        // Appeler un vendeur
+        function appeler(numero) {
+            if(confirm("Appeler le vendeur ?\nNuméro: " + numero)) {
+                window.location.href = "tel:" + numero;
+            }
+        }
+        
+        // Publier une annonce
+        function publier() {
+            const titre = document.getElementById('titre').value;
+            const prix = document.getElementById('prix').value;
+            const tel = document.getElementById('telephone').value;
+            
+            if(!titre || !prix || !tel) {
+                alert("Veuillez remplir tous les champs");
+                return;
+            }
+            
+            const choix = prompt(
+                "Payer 5 000 GNF par:\n1. Orange Money\n2. MTN MoMo\n3. Wave\n\nEntrez 1, 2 ou 3:"
+            );
+            
+            if(choix === '1' || choix === '2' || choix === '3') {
+                alert(
+                    "INSTRUCTIONS:\n1. Envoyez 5 000 GNF à 621-00-00-00\n" +
+                    "2. WhatsApp le reçu au même numéro\n" +
+                    "✅ Annonce enregistrée!"
+                );
+                
+                // Vider le formulaire
+                document.getElementById('titre').value = '';
+                document.getElementById('prix').value = '';
+                document.getElementById('telephone').value = '';
+                
+                // Retour à l'accueil
+                showPage('accueil');
+            } else {
+                alert("Opération annulée");
+            }
+        }
+        
+        // Paiement
+        function payer() {
+            alert(
+                "PAIEMENT MOBILE MONEY\n\n" +
+                "Envoyez à: 621-00-00-00\n\n" +
+                "Via:\nOrange: *144#\nMTN: *155#\nWave: *177#"
+            );
+        }
+        
+        // Message de démarrage
+        console.log("App Marché GN prête!");
+    </script>
+</body>
+</html>
